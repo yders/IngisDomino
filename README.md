@@ -17,7 +17,7 @@ Share the same link with friends — everyone gets their own scoreboard
   enter points manually. A toggle handles dark pips on light tiles and
   light pips on dark tiles. The computer vision is dependency-free
   JavaScript (adaptive thresholding + blob detection) in
-  [`client/public/domino/detector.js`](client/public/domino/detector.js).
+  [`app/detector.js`](app/detector.js).
 - 🎲 **Scoring** — players with avatars, any number of games running at
   once, per-game totals and round history, optional "play to N" target,
   highest- or lowest-score-wins rules, and an all-time leaderboard
@@ -26,14 +26,15 @@ Share the same link with friends — everyone gets their own scoreboard
 
 ## How it's hosted
 
-The app is plain static files in [`client/public/domino/`](client/public/domino/).
+The app is plain static files in [`app/`](app/).
 On every push to `main` that touches the app,
 [`.github/workflows/deploy-domino.yml`](.github/workflows/deploy-domino.yml)
 publishes it to the `gh-pages` branch, which GitHub Pages serves.
 
 ## Repository history
 
-This repo previously hosted a coffee roastery inventory app (React +
-Express + Drizzle, formerly deployed on Replit); that code is still here
-(`client/src`, `server/`, `shared/`) but is no longer deployed. The domino
-app is independent of it.
+This repo started out as **RoastLogistics**, a coffee roastery inventory app
+(React + Express + Drizzle, formerly deployed on Replit), and was renamed to
+IngisDomino when the domino app moved in. The coffee app is no longer part of
+this repo. Its last version stays in the git history at commit
+[`a432189`](https://github.com/yders/IngisDomino/tree/a432189c04ab330bc8a29757232db77354a97ce5).
