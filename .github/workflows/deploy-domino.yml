@@ -1,6 +1,6 @@
 name: Deploy Domino app to GitHub Pages
 
-# Publishes client/public/domino to the gh-pages branch, which GitHub Pages
+# Publishes the app/ folder to the gh-pages branch, which GitHub Pages
 # serves at https://yders.github.io/IngisDomino/. The branch route is used
 # because the workflow GITHUB_TOKEN is not allowed to create/configure a
 # Pages site via the API (actions/configure-pages enablement fails with
@@ -10,7 +10,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "client/public/domino/**"
+      - "app/**"
       - ".github/workflows/deploy-domino.yml"
   workflow_dispatch:
 
@@ -30,7 +30,7 @@ jobs:
 
       - name: Publish domino app to gh-pages branch
         run: |
-          cd client/public/domino
+          cd app
           touch .nojekyll
           git init -b gh-pages
           git config user.name "github-actions[bot]"
